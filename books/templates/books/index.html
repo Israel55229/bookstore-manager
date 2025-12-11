@@ -1,0 +1,51 @@
+{% extends "books/main.html" %}
+
+{% block title %}All Books {% endblock %}
+
+{% block content %}
+
+
+<div class="container">
+      <div class="row mt-5">
+        <div class="col-2">
+            <h2 class="text-center fw-bold fs-3">Authors</h2>
+        </div>
+
+
+        <div class="col-10">
+            <h2 class="text-center fw-bold fs-3">All Books Available</h2>
+            {% if books %}
+
+                <table class="table">
+                  <thead>
+                    <tr>
+                      <th scope="col">ID</th>
+                      <th scope="col">Title</th>
+                      <th scope="col">Author</th>
+                      <th scope="col">Price</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                      {% for book in books %}
+                        <tr>
+                          <th scope="row">{{ book.id }}</th>
+                          <td>{{ book.title }}</td>
+                          <td>{{ book.author.name }}</td>
+                          <td>{{ book.price }}</td>
+                        </tr>
+                      {% endfor  %}
+                  </tbody>
+                </table>
+
+            {% else %}
+                <div class="text-danger">No book available </div>
+            {% endif %}
+        </div>
+      </div>
+</div>
+
+
+
+{% endblock %}
+
+
