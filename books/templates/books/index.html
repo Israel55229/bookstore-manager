@@ -7,12 +7,28 @@
 
 <div class="container">
       <div class="row mt-5">
-        <div class="col-2">
+        <div class="col-3">
             <h2 class="text-center fw-bold fs-3">Authors</h2>
+            <div>
+                {% if authors %}
+                     <ul class="list-unstyled">
+                        {% for author in authors %}
+                            <li class="py-2">
+                                <a href="#" class="text-decoration-none text-dark">
+                                    {{ author.name }}
+                                </a>
+                            </li>
+                        {% endfor %}
+                    </ul>
+
+                {% else %}
+                    <p class="text-danger fst-italic fw-semibold">No author available</p>
+                {% endif %}
+            </div>
         </div>
 
 
-        <div class="col-10">
+        <div class="col-9">
             <h2 class="text-center fw-bold fs-3">All Books Available</h2>
             {% if books %}
 
@@ -38,7 +54,7 @@
                 </table>
 
             {% else %}
-                <div class="text-danger">No book available </div>
+                <div class="text-danger fst-italic fw-semibold">No book available </div>
             {% endif %}
         </div>
       </div>
